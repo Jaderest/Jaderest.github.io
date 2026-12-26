@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jaderest</title>
+  <meta name="description" content="写客户端、图形与底层相关的代码，也做一些自己想玩的小东西。" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <svg class="ambient-lines" viewBox="0 0 1200 600" preserveAspectRatio="xMaxYMin slice">
+      <path d="M 820 -40 C 890 190, 1010 310, 1260 355" fill="none" stroke="#B7CECA" stroke-width="1.2" stroke-opacity="0.62" />
+      <path d="M 920 -50 C 980 140, 1080 230, 1260 268" fill="none" stroke="#DECED4" stroke-width="1.05" stroke-opacity="0.72" />
+      <circle cx="968" cy="148" r="5" fill="#92B2AF" fill-opacity="0.34" />
+      <circle cx="1084" cy="236" r="3" fill="#CDB6C0" fill-opacity="0.4" />
+    </svg>
+  </div>
+
+  <main class="page">
+    <header class="hero reveal">
+      <span class="rule" aria-hidden="true"></span>
+      <h1 class="name">Jaderest</h1>
+      <p class="lead">写客户端、图形与底层相关的代码，也做一些自己想玩的小东西。</p>
+      <p class="sublead">偏爱清晰的结构与简洁的实现</p>
+    </header>
+
+    <section class="section reveal" aria-labelledby="focus-heading">
+      <div class="section-head">
+        <h2 id="focus-heading">关注方向</h2>
+      </div>
+      <ul class="focus-list">
+        <li>客户端工程</li>
+        <li>图形渲染</li>
+        <li>系统底层</li>
+      </ul>
+    </section>
+
+    <div class="divider" aria-hidden="true">
+      <span></span>
+    </div>
+
+    <section class="section reveal" aria-labelledby="projects-heading">
+      <div class="section-head">
+        <h2 id="projects-heading">精选项目</h2>
+        <span class="index" aria-hidden="true">01</span>
+      </div>
+
+      <div class="projects">
+        <a class="project-card" href="https://github.com/Jaderest/PvZ" target="_blank" rel="noopener noreferrer">
+          <div class="project-top">
+            <div class="project-title-wrap">
+              <h3 class="project-title">PvZ</h3>
+              <span class="tag">Rust · Bevy</span>
+            </div>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </div>
+          <p class="project-desc">用 Rust 与 Bevy 实现的植物大战僵尸，练习 ECS 架构与游戏循环设计。</p>
+        </a>
+      </div>
+    </section>
+
+    <footer class="footer reveal">
+      <nav class="links" aria-label="外部链接">
+        <a href="https://github.com/Jaderest" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/Jaderest?tab=repositories" target="_blank" rel="noopener noreferrer">仓库</a>
+      </nav>
+      <span class="copyright">Jaderest · 2026</span>
+    </footer>
+  </main>
+</body>
+</html>
