@@ -1,0 +1,351 @@
+:root {
+  --bg: #FAFBF9;
+  --bg-mid: #F4F7F6;
+  --bg-warm: #F9F3F4;
+  --surface: #FFFFFF;
+  --surface-tint: #F1F5F4;
+  --glow-jade: #D4E4E1;
+  --glow-mist: #EFE3E7;
+  --line: #DCE5E3;
+  --line-soft: #E7ECEB;
+  --accent: #749B9B;
+  --accent-text: #547A7B;
+  --ink: #425557;
+  --ink-muted: #5E7173;
+  --ink-faint: #8FA3A3;
+  --shadow: 0 14px 36px -22px rgba(115, 154, 156, 0.28);
+  --shadow-hover: 0 18px 42px -20px rgba(115, 154, 156, 0.36);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  position: relative;
+  margin: 0;
+  min-height: 100vh;
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  line-height: 1.75;
+  background:
+    radial-gradient(52rem 36rem at 88% 8%, rgba(212, 228, 225, 0.62), transparent 68%),
+    radial-gradient(46rem 34rem at 12% 92%, rgba(239, 227, 231, 0.72), transparent 70%),
+    linear-gradient(135deg, var(--bg) 0%, var(--bg-mid) 56%, var(--bg-warm) 100%);
+  overflow-x: hidden;
+}
+
+.ambient {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ambient-lines {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.page {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: clamp(4.5rem, 12vh, 8.5rem) clamp(1.5rem, 5vw, 2.5rem) 4rem;
+}
+
+/* Hero */
+.hero {
+  margin-bottom: 3.75rem;
+}
+
+.rule {
+  display: block;
+  width: 36px;
+  height: 2px;
+  border-radius: 999px;
+  background-color: var(--accent);
+  margin-bottom: 1.6rem;
+}
+
+.name {
+  margin: 0 0 1.25rem;
+  font-family: ui-serif, Georgia, "Songti SC", "STSong", "PingFang SC", serif;
+  font-size: clamp(2.35rem, 5vw, 3.15rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: 0.05em;
+  color: var(--ink);
+}
+
+.lead {
+  margin: 0 0 0.5rem;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+  color: var(--ink-muted);
+}
+
+.sublead {
+  margin: 0;
+  font-size: 0.92rem;
+  letter-spacing: 0.03em;
+  color: var(--accent);
+}
+
+/* Sections */
+.section {
+  margin-bottom: 2.5rem;
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.1rem;
+}
+
+.section-head h2 {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--ink-muted);
+}
+
+.index {
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Focus */
+.focus-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.4rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  color: var(--ink);
+  font-size: 0.96rem;
+}
+
+.focus-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.focus-list li::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--glow-jade);
+  border: 1px solid #A9C4C0;
+}
+
+/* Divider */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 2.75rem 0;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+}
+
+.divider::before {
+  background: linear-gradient(90deg, transparent, var(--glow-jade));
+}
+
+.divider::after {
+  background: linear-gradient(90deg, var(--glow-mist), transparent);
+}
+
+.divider span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: #92B2AF;
+  opacity: 0.65;
+}
+
+/* Project Cards */
+.projects {
+  display: grid;
+  gap: 1rem;
+}
+
+.project-card {
+  display: block;
+  padding: 1.5rem 1.65rem;
+  border-radius: 18px;
+  background: linear-gradient(135deg, var(--surface) 0%, var(--bg) 100%);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-2px);
+  border-color: #C7D8D5;
+  box-shadow: var(--shadow-hover);
+}
+
+.project-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.project-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.55rem;
+}
+
+.project-title-wrap {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.project-title {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+
+.tag {
+  display: inline-block;
+  padding: 0.14rem 0.7rem;
+  border-radius: 999px;
+  background-color: var(--surface-tint);
+  border: 1px solid var(--line);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--accent-text);
+  letter-spacing: 0.02em;
+}
+
+.arrow {
+  font-size: 1rem;
+  color: var(--accent);
+  transition: transform 0.24s ease;
+}
+
+.project-card:hover .arrow {
+  transform: translate(2px, -2px);
+}
+
+.project-desc {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--ink-muted);
+}
+
+/* Footer */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 4.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line-soft);
+  font-size: 0.85rem;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.links a {
+  color: var(--ink-muted);
+  text-decoration: none;
+  letter-spacing: 0.03em;
+  transition: color 0.2s ease;
+}
+
+.links a:hover {
+  color: var(--accent-text);
+}
+
+.copyright {
+  color: var(--ink-faint);
+  letter-spacing: 0.04em;
+}
+
+/* Gentle entrance */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal {
+  animation: rise 0.65s ease both;
+}
+
+.reveal:nth-of-type(1) { animation-delay: 0.08s; }
+.reveal:nth-of-type(2) { animation-delay: 0.16s; }
+.reveal:nth-of-type(3) { animation-delay: 0.22s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    animation: none;
+  }
+  .project-card,
+  .arrow,
+  .links a {
+    transition: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .page {
+    padding-top: 3.5rem;
+  }
+  .hero {
+    margin-bottom: 2.75rem;
+  }
+  .project-card {
+    padding: 1.25rem 1.3rem;
+  }
+  .footer {
+    margin-top: 3.25rem;
+  }
+}
